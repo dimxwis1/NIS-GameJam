@@ -61,7 +61,16 @@ window.ElectrostaticsPhysics = {
       ax += forceMag * (dx / dist);
       ay += forceMag * (dy / dist);
     }
-
+    const eZones = level.electricZones;
+    if (eZones) {
+      for (let i = 0; i < eZones.length; i++) {
+        const ez = eZones[i];
+        if (x >= ez.x && x <= ez.x + ez.w && y >= ez.y && y <= ez.y + ez.h) {
+          ax += qParticle * (ez.Ex || 0);
+          ay += qParticle * (ez.Ey || 0);
+        }
+      }
+    }
     return { ax, ay };
   }
 };
